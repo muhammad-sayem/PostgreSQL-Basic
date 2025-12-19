@@ -1,0 +1,75 @@
+-- CREATING DATABASE --
+create database school;
+
+-- CREATING TABLE --
+create table students (
+  id serial,
+  name varchar(50),
+  age int,
+  isActive boolean,
+  dob date
+);
+
+-- DELETE TABLE --
+drop table students;
+
+// -------------------------------------------------------- //
+
+-- CREATING TABLE (WITH CONSTRAINS) --
+create table students (
+  id serial primary key,
+  name varchar(50) not null,
+  email varchar(100) unique not null,
+  age int check(age >= 18),
+  isActive boolean default true
+);
+
+// ----------------------------------------------------- //
+
+-- CREATING TABLE (Different style) --
+
+create table students (
+  id serial,
+  username varchar(50) not null,
+  email varchar(100) not null,
+  age int check(age >= 18),
+  isActive boolean default true,
+
+  primary key(id),
+  unique(username, email)  ----> [The combination of username and email of a row can't be same]
+);
+
+// -------------------------------------------------------- //
+
+-- INSERT DATA INTO TABLE --
+
+create table person (
+  id serial primary key,
+  username varchar(50) unique not null,
+  email varchar(100) unique not null,
+  age int check(age >= 20),
+  isActive boolean default true
+);
+
+// Added single row //
+
+INSERT INTO
+  person (id, username, email, age, isactive)
+VALUES
+  (1, 'muhammadsayem', 'sayem@gmail.com', 24, true);
+
+INSERT INTO
+  person (id, username, email, age)
+VALUES
+  (2, 'asif', 'asif@gmail.com', 23);  --> [There is no value for 'isactive', it will fill the row with true by default]
+
+// Adding multiple row //
+
+INSERT INTO
+  person (username, email, age)
+VALUES
+  ('masud', 'masud@gmail.com', 22),
+  ('srayo', 'srayo@gmail.com', 27),
+  ('akash', 'akash@gmail.com', 34);
+
+select * from person;
